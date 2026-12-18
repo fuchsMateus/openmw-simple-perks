@@ -17,9 +17,22 @@ local screen
 local lastLevel
 local initialized = false
 
+local statsDirty = false
+
+--- Asks Stats Window Extender to redraw. A redraw recreates its window on top of everything,
+-- so while the perk screen is open it waits until the screen closes.
+local function refreshStatsWindow()
+    if screen and screen:isOpen() then
+        statsDirty = true
+    elseif I.StatsWindow and I.StatsWindow.setDirty then
+        statsDirty = false
+        I.StatsWindow.setDirty()
+    end
+end
+
 local function applyEffects()
     effects:apply()
-    if I.StatsWindow and I.StatsWindow.setDirty then I.StatsWindow.setDirty() end
+    refreshStatsWindow()
 end
 
 local closeScreen
@@ -41,6 +54,7 @@ end
 closeScreen = function()
     if not screen:isOpen() then return end
     screen:close()
+    if statsDirty then refreshStatsWindow() end
     if st:pendingCount() > 0 then
         ui.showMessage(string.format('You have %d unconfirmed perk rank(s).',
             st:pendingCount()))
@@ -255,7 +269,7 @@ local function onFrame()
     local level = State.level()
     if lastLevel and level > lastLevel then
         ui.showMessage(string.format('New perk point. Free points: %d.', st:freePoints()))
-        if I.StatsWindow and I.StatsWindow.setDirty then I.StatsWindow.setDirty() end
+        refreshStatsWindow()
     end
     lastLevel = level
     effects:onFrame()
