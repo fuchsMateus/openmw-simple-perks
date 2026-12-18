@@ -22,14 +22,13 @@ local function applyEffects()
     if I.StatsWindow and I.StatsWindow.setDirty then I.StatsWindow.setDirty() end
 end
 
-local closeScreen, closeScreenBack
+local closeScreen
 
 screen = Screen.new(st, {
     onChanged = applyEffects,
-    -- Close goes back to the inventory and the other menu windows, not to the game:
-    -- the right mouse button already closes everything from any screen
+    -- Close goes back to the game
     onClose = function()
-        closeScreenBack()
+        I.UI.removeMode('Interface')
     end,
 })
 
@@ -37,12 +36,6 @@ local function openScreen()
     if screen:isOpen() then return end
     I.UI.setMode('Interface', { windows = {} })
     screen:open()
-end
-
---- Closes the perk screen and reopens the normal menu (inventory, map, magic, stats).
-closeScreenBack = function()
-    closeScreen()
-    I.UI.setMode('Interface')
 end
 
 closeScreen = function()

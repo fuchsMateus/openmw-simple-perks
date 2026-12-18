@@ -102,7 +102,7 @@ Without either, the perk screen still opens with its hotkey.
 1. Press **P**, or click **Perks** in the character window (which also shows your free points). The game pauses while the screen is open. The key can be changed in **Options > Scripts > Simple Perks**.
 2. Hover a perk to read it. Left click adds a rank, right click removes a pending one.
 3. Press **Confirm** (or Enter) to keep your choices, or **Undo** (or Backspace) to drop the pending ones.
-4. **Close** goes back to the inventory; **P** or the right mouse button goes back to the game.
+4. **Close**, **P** or the right mouse button go back to the game.
 
 Fixed bonuses, such as Fatigue, Magicka and skill points, show up in the stats window as soon as the game is unpaused.
 
