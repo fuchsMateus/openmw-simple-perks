@@ -248,7 +248,7 @@ function Screen:nodeStyle(id)
     local canAdd, why = st:canAdd(id)
     local s = { iconAlpha = 1, ringColor = C.text, ringAlpha = 1, glow = nil, lock = false, shade = 0 }
     if not st:pathOpen(id) and rank == 0 then
-        s.iconAlpha, s.ringColor, s.ringAlpha, s.shade = 0.3, C.dark, 0.9, 0.55
+        s.iconAlpha, s.ringColor, s.shade = 0.3, C.dark, 0.55
     elseif rank == 0 then
         if canAdd then
             s.iconAlpha, s.ringColor, s.glow = 0.85, C.bright, C.bright
@@ -286,9 +286,19 @@ function Screen:nodeLayout(id, center, radius)
             },
         }
     end
+    -- dark socket behind the icon, the size of the ring's hole
+    content[#content + 1] = {
+        type = ui.TYPE.Image,
+        props = {
+            resource = tex(TEX .. 'disc.png'), size = v2(math.floor(d * 0.8), math.floor(d * 0.8)),
+            position = center, anchor = v2(0.5, 0.5),
+            color = C.black, alpha = 0.85,
+        },
+    }
     local icon = iconPath(p.icon)
     if icon then
-        local is = math.floor(d * 0.68)
+        -- the square icon's corners fall in the middle of the ring's band, which hides them
+        local is = math.floor(d * 0.62)
         content[#content + 1] = {
             type = ui.TYPE.Image,
             props = {
@@ -299,7 +309,7 @@ function Screen:nodeLayout(id, center, radius)
         }
     end
     if style.shade > 0 then
-        local ss = math.floor(d * 0.74)
+        local ss = math.floor(d * 0.8)
         content[#content + 1] = {
             type = ui.TYPE.Image,
             props = {

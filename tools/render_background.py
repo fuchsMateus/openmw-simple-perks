@@ -105,15 +105,11 @@ def edge(d, a, b, r_from, r_to, arrow=True):
 
 
 def socket(d, p, r, root=False):
-    """Round socket that holds the perk icon."""
+    """Dark socket under a perk. The ring itself is drawn by the UI (ring.png), tinted by
+    the perk's state, so there is a single ring and it always lines up with the icon."""
     x, y = p
-    d.ellipse([x - r - 2, y - r - 2, x + r + 2, y + r + 2], fill=SHADOW)
-    d.ellipse([x - r, y - r, x + r, y + r], fill=GOLD_DARK)
-    d.ellipse([x - r + 1, y - r + 1, x + r - 1, y + r - 1], outline=GOLD)
-    inner = r - 3 if not root else r - 4
-    d.ellipse([x - inner, y - inner, x + inner, y + inner], fill=SOCKET_FILL, outline=SHADOW)
-    if root:
-        d.ellipse([x - r + 2, y - r + 2, x + r - 2, y + r - 2], outline=GOLD_DARK)
+    d.ellipse([x - r - 1, y - r - 1, x + r + 1, y + r + 1], fill=SHADOW)
+    d.ellipse([x - r + 1, y - r + 1, x + r - 1, y + r - 1], fill=SOCKET_FILL)
 
 
 def hub(d, c, r):
@@ -170,9 +166,23 @@ def write_pieces():
         img.save(TEX / name)
 
     n = 64
-    ring = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    # Ring: a thick band with a dark outline on both sides, drawn large and scaled down for
+    # smooth edges. The band is opaque and wide enough to cover the corners of the square
+    # icon (the UI sizes the icon so its corners fall in the middle of the band).
+    big = 256
+    ring = Image.new("RGBA", (big, big), (0, 0, 0, 0))
     d = ImageDraw.Draw(ring)
-    d.ellipse([1, 1, n - 2, n - 2], outline=(255, 255, 255, 255), width=5)
+    def circle(rad, fill):
+        c = big / 2
+        d.ellipse([c - rad, c - rad, c + rad, c + rad], fill=fill)
+    R = big / 2 - 1
+    circle(R, (0, 0, 0, 255))                       # outer outline
+    circle(R - 8, (255, 255, 255, 255))             # bright edge
+    circle(R - 14, (196, 196, 196, 255))            # band body
+    circle(R - 26, (255, 255, 255, 255))            # bright inner edge
+    circle(R - 31, (0, 0, 0, 255))                  # inner outline
+    circle(R - 38, (0, 0, 0, 0))                    # hole
+    ring = ring.resize((n, n), Image.LANCZOS)
     save(ring, "ring.png")
 
     disc = Image.new("RGBA", (n, n), (0, 0, 0, 0))
