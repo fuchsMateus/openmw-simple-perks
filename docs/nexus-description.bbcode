@@ -1,0 +1,143 @@
+[size=6][b]Simple Perks[/b][/size]
+
+[b]36 perks in 4 trees. One screen, native effects, no framework.[/b]
+
+A small, self-contained perk system for [url=https://openmw.org]OpenMW[/url]. You get one perk point per level and spend it on four trees (Warrior, Mage, Rogue and Artisan) laid out around a single screen. Every perk is built on the engine's own mechanics: fixed bonuses are real abilities in your magic window, and the rest goes through OpenMW's combat, spell and skill handlers. Nothing is faked with scripts that fight the engine.
+
+[size=5][b]Features[/b][/size]
+
+[list]
+[*][b]One screen, all four trees.[/b] Hover a perk to see what it does, what it needs and what it unlocks.
+[*][b]One point per level.[/b] A level 10 character has 9 points. Ranks are skill-gated, so you can't take a perk before you're ready for it.
+[*][b]Requirements use base skills.[/b] Fortify spells, potions and items do not count, so you can't buy a perk with a drink.
+[*][b]Pick, then confirm.[/b] Left click adds a rank, right click removes a pending one. Nothing is final until you press [b]Confirm[/b].
+[*][b]Native and compatible.[/b] Flat bonuses are vanilla abilities. Damage and spell changes go through OpenMW's handlers, so they stack with enchantments, birthsigns, potions and other mods instead of overwriting them.
+[*][b]Safe to add or remove.[/b] It works on an existing save, and the character's abilities are rebuilt from your choices every time you load.
+[/list]
+
+[size=5][b]The trees[/b][/size]
+
+Each tree has 16 ranks. Every tree opens out from its first perk: a perk unlocks the ones connected further out, and every rank asks for a minimum base skill.
+
+[size=4][b]Warrior[/b][/size]
+
+[list]
+[*][b]Veteran[/b] (2 ranks): +15 maximum Fatigue, then -5% physical damage taken
+[*][b]One-Handed[/b] (3 ranks): +5 / 10 / 15% damage with one-handed weapons
+[*][b]Two-Handed[/b] (3 ranks): +5 / 10 / 15% damage with two-handed weapons
+[*][b]Armor Training[/b] (3 ranks): -4 / 8 / 12% physical damage taken in medium or heavy armor
+[*][b]Shieldbearer[/b] (1 rank): +10 Block
+[*][b]Riposte[/b] (1 rank): After a block, your next one-handed hit within 3 s deals +25% damage
+[*][b]Bulwark[/b] (1 rank): With a shield and medium or heavy armor: half the knockdown chance, -15% damage from projectiles
+[*][b]Juggernaut[/b] (1 rank): In heavy armor, full-strength two-handed hits have a 15% chance to knock the target down
+[*][b]Relentless[/b] (1 rank): Each consecutive hit on the same target deals +5% damage, up to +15%
+[/list]
+
+[size=4][b]Mage[/b][/size]
+
+[list]
+[*][b]Arcane Training[/b] (2 ranks): +20 maximum Magicka, then +5 to all six schools
+[*][b]Ruin[/b] (3 ranks): +5 / 10 / 15% magnitude on your Destruction spells
+[*][b]Mender[/b] (3 ranks): +5 / 10 / 15% magnitude on your Restoration spells
+[*][b]Summoner[/b] (3 ranks): Summons and bound weapons last +25 / 50 / 75% longer
+[*][b]Mesmer[/b] (1 rank): Your Illusion effects on others last 25% longer
+[*][b]Warding[/b] (1 rank): +25% magnitude on your Shield and elemental shield spells
+[*][b]Mystic Ward[/b] (1 rank): +25% magnitude on your Reflect and Spell Absorption spells (capped at 90)
+[*][b]Spellpierce[/b] (1 rank): Your hostile spells cannot be reflected or absorbed
+[*][b]Mage Armor[/b] (1 rank): Without armor or shield: -15% physical damage and -15% harmful spell magnitude taken
+[/list]
+
+[size=4][b]Rogue[/b][/size]
+
+[list]
+[*][b]Cunning[/b] (2 ranks): 5% chance to dodge melee hits and arrows, then each dodge restores 10 Fatigue
+[*][b]Precision[/b] (3 ranks): +5 / 10 / 15% damage with short blades and ranged weapons
+[*][b]Light Armor[/b] (3 ranks): -4 / 8 / 12% physical damage taken in light armor
+[*][b]Vanish[/b] (3 ranks): Killing an enemy that was not in combat grants 20 / 35 / 50% Chameleon for 5 s
+[*][b]Locksmith[/b] (1 rank): +15 Security
+[*][b]Weak Spot[/b] (1 rank): Short blade and ranged hits have a 15% chance to ignore armor
+[*][b]Finishing Blow[/b] (1 rank): Targets below 25% health take +50% damage from short blades and ranged weapons
+[*][b]Brawler[/b] (1 rank): Full-strength punches have a 20% chance to knock the target down
+[*][b]Death from Above[/b] (1 rank): Hits made while airborne deal +25% damage
+[/list]
+
+[size=4][b]Artisan[/b][/size]
+
+[list]
+[*][b]Artisan's Touch[/b] (2 ranks): +5 Armorer, Alchemy, Enchant, Mercantile and Speechcraft, then they improve 10% faster
+[*][b]Potent Draughts[/b] (3 ranks): Beneficial potions you drink last +10 / 20 / 30% longer (Restore effects excluded)
+[*][b]Silver Tongue[/b] (3 ranks): Each successful persuasion grants +2 / 4 / 6 extra disposition
+[*][b]Empowered[/b] (3 ranks): Your enchanted items are +5 / 10 / 15% stronger
+[*][b]Purity[/b] (1 rank): Harmful effects of ingredients and potions you consume are 50% weaker
+[*][b]Tempered[/b] (1 rank): Weapon above 90% condition: +10% damage. Armor above 90%: -5% damage taken
+[*][b]Haggler[/b] (1 rank): +15 Mercantile
+[*][b]Soul Feeder[/b] (1 rank): Hits with an enchanted weapon have a 10% chance to restore 5% of its charge
+[*][b]Master Artisan[/b] (1 rank): +50 carry capacity
+[/list]
+
+[size=5][b]Requirements[/b][/size]
+
+[list]
+[*][b]OpenMW 0.52[/b] or newer.
+[*][b][url=https://www.nexusmods.com/morrowind/mods/60303]UI Toolkit[/url][/b] (required): buttons and tooltips.
+[*][b][url=https://www.nexusmods.com/morrowind/mods/57727]Stats Window Extender[/url][/b] (recommended): adds the [b]Perks[/b] button to the character window.
+[*][b][url=https://www.nexusmods.com/morrowind/mods/60835]Inventory Extender Redone[/url][/b] (optional): without Stats Window Extender, the Perks button goes to the bottom bar of the inventory instead.
+[/list]
+
+[size=5][b]Installation[/b][/size]
+
+[list=1]
+[*]Extract the archive into your mods folder, for example [font=Courier New]Mods/SimplePerks[/font].
+[*]Add the folder as a data path and enable both content files, in the OpenMW launcher or in [font=Courier New]openmw.cfg[/font]:
+[code]
+data="C:/Games/Mods/SimplePerks"
+content=SimplePerks.omwaddon
+content=SimplePerks.omwscripts
+[/code]
+[*]Load them [b]after[/b] UI Toolkit, Stats Window Extender and Inventory Extender Redone.
+[/list]
+
+[size=5][b]How to use[/b][/size]
+
+[list=1]
+[*]Open the character window and click [b]Perks[/b]. The button also shows how many points you have free.
+[*]Hover a perk to read it. Left click adds a rank, right click removes a pending one.
+[*]Press [b]Confirm[/b] (or Enter) to keep your choices, or [b]Undo[/b] (or Backspace) to drop the pending ones.
+[/list]
+
+Fixed bonuses, such as Fatigue, Magicka and skill points, show up in the stats window as soon as the game is unpaused.
+
+[size=5][b]Adding, removing and updating[/b][/size]
+
+[list]
+[*][b]Existing saves:[/b] your character starts with no perks and all the points for their current level.
+[*][b]Removing the mod:[/b] disable [b]both[/b] files. Removing only the [font=Courier New].omwscripts[/font] leaves the perk abilities on your character with nothing to manage them.
+[*][b]Enabling it again:[/b] if you saved while the mod was off, your choices are gone and all points are free again. Nothing breaks: it works like a reset.
+[*][b]Updating:[/b] perks that no longer exist are dropped, and ranks above a new maximum are trimmed.
+[/list]
+
+[size=5][b]Compatibility[/b][/size]
+
+[list]
+[*]Works alongside level-up and skill mods such as NCG and Skill Evolution. Points come only from your character level, whatever system raises it.
+[*]Perks are only checked against your base skills, so leveling mods that change skill progression are fine.
+[*]Perks can't be chosen in werewolf form.
+[/list]
+
+[size=5][b]For modders[/b][/size]
+
+Other scripts can read the player's perks through the [font=Courier New]SimplePerks[/font] interface:
+
+[code]
+local I = require('openmw.interfaces')
+local rank = I.SimplePerks.getRank('relentless')   -- 0 if not taken
+I.SimplePerks.open()                                -- opens the perk screen
+[/code]
+
+In the [url=https://github.com/fuchsMateus/openmw-simple-perks]source repository[/url], the [font=Courier New]tools/[/font] folder rebuilds the generated files: [font=Courier New]render_background.py[/font] (needs Pillow) draws the background and writes [font=Courier New]scripts/SimplePerks/layout.lua[/font] from [font=Courier New]tools/layout.json[/font], and [font=Courier New]make_plugin.py[/font] (needs [url=https://gitlab.com/bmwinger/delta-plugin]delta_plugin[/url]) writes [font=Courier New]SimplePerks.omwaddon[/font]. You don't need either to play.
+
+[size=5][b]License[/b][/size]
+
+MIT
+
+Source code: [url=https://github.com/fuchsMateus/openmw-simple-perks]github.com/fuchsMateus/openmw-simple-perks[/url]
