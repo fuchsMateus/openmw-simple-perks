@@ -95,7 +95,7 @@ Without either, the perk screen still opens with its hotkey.
    content=SimplePerks.omwscripts
    ```
 
-3. Load them **after** UI Toolkit, Stats Window Extender and Inventory Extender Redone.
+3. Load them **after** UI Toolkit, and after Stats Window Extender and Inventory Extender Redone if you use them.
 
 ## How to use
 
