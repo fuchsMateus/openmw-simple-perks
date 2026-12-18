@@ -1,0 +1,103 @@
+{
+  "_comment": "Layout of the four perk trees. Each tree is described upright, root at (0, 0) and y up, in the units of the original sketches. 'direction' says where the tree points on screen; the root sits next to the hub. This file is the single source of positions: tools/render_background.py reads it and writes scripts/SimplePerks/layout.lua",
+  "canvas": 1024,
+  "hubRadius": 34,
+  "rootDistance": 92,
+  "scale": 0.78,
+  "nodeRadius": 20,
+  "rootRadius": 26,
+  "trees": [
+    {
+      "id": "warrior",
+      "title": [512, 36],
+      "name": "Warrior",
+      "direction": "up",
+      "nodes": {
+        "veteran":        [0, 0],
+        "oneHanded":      [-181, 180],
+        "shieldbearer":   [-88, 405],
+        "armorTraining":  [109, 407],
+        "twoHanded":      [195, 185],
+        "riposte":        [-183, 430],
+        "bulwark":        [9, 397],
+        "juggernaut":     [199, 433],
+        "relentless":     [7, 267]
+      },
+      "edges": [
+        ["veteran", "oneHanded"], ["veteran", "shieldbearer"], ["veteran", "armorTraining"], ["veteran", "twoHanded"],
+        ["oneHanded", "riposte"], ["shieldbearer", "riposte"],
+        ["shieldbearer", "bulwark"], ["armorTraining", "bulwark"],
+        ["armorTraining", "juggernaut"], ["twoHanded", "juggernaut"],
+        ["oneHanded", "relentless"], ["twoHanded", "relentless"]
+      ]
+    },
+    {
+      "id": "mage",
+      "title": [200, 300],
+      "name": "Mage",
+      "direction": "left",
+      "nodes": {
+        "arcaneTraining": [0, 0],
+        "summoner":       [-201, 290],
+        "mesmer":         [-113, 236],
+        "ruin":           [-31, 159],
+        "spellpierce":    [-75, 395],
+        "mender":         [36, 159],
+        "warding":        [119, 233],
+        "mysticWard":     [212, 282],
+        "mageArmor":      [75, 395]
+      },
+      "edges": [
+        ["arcaneTraining", "summoner"], ["arcaneTraining", "mesmer"], ["arcaneTraining", "ruin"],
+        ["arcaneTraining", "mender"], ["arcaneTraining", "warding"], ["arcaneTraining", "mysticWard"],
+        ["summoner", "spellpierce"], ["mesmer", "spellpierce"], ["ruin", "spellpierce"],
+        ["mender", "mageArmor"], ["warding", "mageArmor"], ["mysticWard", "mageArmor"]
+      ]
+    },
+    {
+      "id": "rogue",
+      "title": [815, 322],
+      "name": "Rogue",
+      "direction": "right",
+      "nodes": {
+        "cunning":        [0, 0],
+        "vanish":         [-195, 175],
+        "locksmith":      [-162, 264],
+        "weakSpot":       [-95, 363],
+        "precision":      [-1, 171],
+        "finishingBlow":  [-3, 282],
+        "brawler":        [80, 365],
+        "lightArmor":     [154, 259],
+        "deathFromAbove": [183, 169]
+      },
+      "edges": [
+        ["cunning", "vanish"], ["cunning", "locksmith"], ["cunning", "weakSpot"], ["cunning", "precision"],
+        ["cunning", "brawler"], ["cunning", "lightArmor"], ["cunning", "deathFromAbove"],
+        ["precision", "finishingBlow"]
+      ]
+    },
+    {
+      "id": "artisan",
+      "title": [512, 936],
+      "name": "Artisan",
+      "direction": "down",
+      "nodes": {
+        "artisansTouch":  [0, 0],
+        "potentDraughts": [-180, 84],
+        "purity":         [-180, 183],
+        "silverTongue":   [-115, 278],
+        "tempered":       [-1, 188],
+        "haggler":        [111, 282],
+        "empowered":      [179, 88],
+        "soulFeeder":     [179, 193],
+        "masterArtisan":  [-5, 342]
+      },
+      "edges": [
+        ["artisansTouch", "potentDraughts"], ["artisansTouch", "silverTongue"], ["artisansTouch", "tempered"],
+        ["artisansTouch", "haggler"], ["artisansTouch", "empowered"],
+        ["potentDraughts", "purity"], ["empowered", "soulFeeder"],
+        ["silverTongue", "masterArtisan"], ["haggler", "masterArtisan"]
+      ]
+    }
+  ]
+}

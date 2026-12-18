@@ -1,0 +1,3 @@
+GLOBAL: scripts/SimplePerks/global.lua
+PLAYER: scripts/SimplePerks/player.lua
+NPC, CREATURE: scripts/SimplePerks/actor.lua
