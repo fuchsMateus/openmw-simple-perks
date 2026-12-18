@@ -116,6 +116,18 @@ Fixed bonuses, such as Fatigue, Magicka and skill points, show up in the stats w
 - Perks are only checked against your base skills, so leveling mods that change skill progression are fine.
 - Perks can't be chosen in werewolf form.
 
+## Known issues
+
+- Fixed bonuses (Fatigue, Magicka, skill points) only show in the stats window once the game is unpaused, since the engine applies abilities on the next game frame.
+- A few perks rely on engine details that have had little play-testing so far: **Potent Draughts** and **Purity** (whether drinking a potion goes through OpenMW's spell handler), **Vanish** (whether the target counts as out of combat on the killing blow) and **Silver Tongue**. If one of them does nothing for you, please report it.
+
+## Credits
+
+- The [OpenMW](https://openmw.org) team, for the engine and its Lua API.
+- [UI Toolkit](https://www.nexusmods.com/morrowind/mods/60303), [Stats Window Extender](https://www.nexusmods.com/morrowind/mods/57727) and [Inventory Extender Redone](https://www.nexusmods.com/morrowind/mods/60835), whose APIs the perk screen and buttons are built on.
+- [delta_plugin](https://gitlab.com/bmwinger/delta-plugin), used to build the plugin.
+- Perk icons are the game's own skill, attribute and magic effect icons.
+
 ## For modders
 
 Other scripts can read the player's perks through the `SimplePerks` interface:

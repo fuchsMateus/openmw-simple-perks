@@ -1,5 +1,3 @@
-[size=6][b]Simple Perks[/b][/size]
-
 [b]36 perks in 4 trees. One screen, native effects, no framework.[/b]
 
 A small, self-contained perk system for [url=https://openmw.org]OpenMW[/url]. You get one perk point per level and spend it on four trees (Warrior, Mage, Rogue and Artisan) laid out around a single screen. Every perk is built on the engine's own mechanics: fixed bonuses are real abilities in your magic window, and the rest goes through OpenMW's combat, spell and skill handlers. Nothing is faked with scripts that fight the engine.
@@ -122,6 +120,22 @@ Fixed bonuses, such as Fatigue, Magicka and skill points, show up in the stats w
 [*]Works alongside level-up and skill mods such as NCG and Skill Evolution. Points come only from your character level, whatever system raises it.
 [*]Perks are only checked against your base skills, so leveling mods that change skill progression are fine.
 [*]Perks can't be chosen in werewolf form.
+[/list]
+
+[size=5][b]Known issues[/b][/size]
+
+[list]
+[*]Fixed bonuses (Fatigue, Magicka, skill points) only show in the stats window once the game is unpaused, since the engine applies abilities on the next game frame.
+[*]A few perks rely on engine details that have had little play-testing so far: [b]Potent Draughts[/b] and [b]Purity[/b] (whether drinking a potion goes through OpenMW's spell handler), [b]Vanish[/b] (whether the target counts as out of combat on the killing blow) and [b]Silver Tongue[/b]. If one of them does nothing for you, please report it.
+[/list]
+
+[size=5][b]Credits[/b][/size]
+
+[list]
+[*]The [url=https://openmw.org]OpenMW[/url] team, for the engine and its Lua API.
+[*][url=https://www.nexusmods.com/morrowind/mods/60303]UI Toolkit[/url], [url=https://www.nexusmods.com/morrowind/mods/57727]Stats Window Extender[/url] and [url=https://www.nexusmods.com/morrowind/mods/60835]Inventory Extender Redone[/url], whose APIs the perk screen and buttons are built on.
+[*][url=https://gitlab.com/bmwinger/delta-plugin]delta_plugin[/url], used to build the plugin.
+[*]Perk icons are the game's own skill, attribute and magic effect icons.
 [/list]
 
 [size=5][b]For modders[/b][/size]
