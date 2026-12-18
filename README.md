@@ -79,8 +79,9 @@ Each tree has 16 ranks. Every tree opens out from its first perk: a perk unlocks
 
 - **OpenMW 0.52** or newer.
 - **[UI Toolkit](https://www.nexusmods.com/morrowind/mods/60303)** (required): buttons and tooltips.
-- **[Stats Window Extender](https://www.nexusmods.com/morrowind/mods/57727)** (recommended): adds the **Perks** button to the character window.
-- **[Inventory Extender Redone](https://www.nexusmods.com/morrowind/mods/60835)** (optional): without Stats Window Extender, the Perks button goes to the bottom bar of the inventory instead.
+- **One of these two** (required, to open the perk screen):
+  - **[Stats Window Extender](https://www.nexusmods.com/morrowind/mods/57727)** (recommended): adds the **Perks** button to the character window.
+  - **[Inventory Extender Redone](https://www.nexusmods.com/morrowind/mods/60835)**: without Stats Window Extender, the Perks button goes to the bottom bar of the inventory instead.
 
 ## Installation
 
@@ -114,6 +115,9 @@ Fixed bonuses, such as Fatigue, Magicka and skill points, show up in the stats w
 
 - Works alongside level-up and skill mods such as NCG and Skill Evolution. Points come only from your character level, whatever system raises it.
 - Perks are only checked against your base skills, so leveling mods that change skill progression are fine.
+- Other mods that add to the character window (through Stats Window Extender) are fine: each one gets its own box.
+- Other mods that change combat or spells through OpenMW's Lua handlers stack with this one instead of overwriting it.
+- **Other perk systems** (such as the Perks Framework and the mods built on it) run alongside it, but their bonuses add up with these, so the balance is no longer what either was designed for. Using one perk system is recommended.
 - Perks can't be chosen in werewolf form.
 
 ## Known issues
