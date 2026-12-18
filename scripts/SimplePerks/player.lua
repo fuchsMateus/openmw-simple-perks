@@ -1,5 +1,8 @@
 -- Player script: owns the perk state, saves it, opens the screen and applies the effects.
 
+local async = require('openmw.async')
+local input = require('openmw.input')
+local storage = require('openmw.storage')
 local ui = require('openmw.ui')
 local util = require('openmw.util')
 local I = require('openmw.interfaces')
@@ -50,6 +53,69 @@ closeScreen = function()
             st:pendingCount()))
     end
 end
+
+-- ---------------------------------------------------------------- hotkey
+
+-- A native, rebindable trigger (Options > Scripts > Simple Perks). It opens the perk screen
+-- from the game or from the inventory, and closes it back to the game.
+local TRIGGER = 'SimplePerks_Open'
+local BINDING_ID = 'SimplePerks_OpenBinding'
+
+input.registerTrigger {
+    key = TRIGGER,
+    l10n = 'SimplePerks',
+    name = 'OpenPerks',
+    description = 'OpenPerksDescription',
+}
+
+I.Settings.registerPage {
+    key = 'SimplePerks',
+    l10n = 'SimplePerks',
+    name = 'PageName',
+    description = 'PageDescription',
+}
+
+I.Settings.registerGroup {
+    key = 'SettingsSimplePerksControls',
+    page = 'SimplePerks',
+    l10n = 'SimplePerks',
+    name = 'ControlsGroup',
+    permanentStorage = true,
+    settings = {
+        {
+            key = 'openPerks',
+            renderer = 'inputBinding',
+            name = 'OpenPerks',
+            description = 'OpenPerksDescription',
+            default = BINDING_ID,
+            argument = { key = TRIGGER, type = 'trigger' },
+        },
+    },
+}
+
+--- Binds P the first time the mod runs. Only once: if the player later clears or changes the
+-- binding in the options, it is left alone.
+local function seedDefaultBinding()
+    local own = storage.playerSection('SimplePerksOptions')
+    if own:get('hotkeySeeded') then return end
+    own:set('hotkeySeeded', true)
+    local bindings = storage.playerSection('OMWInputBindings')
+    if bindings:get(BINDING_ID) == nil then
+        bindings:set(BINDING_ID, { device = 'keyboard', button = input.KEY.P, type = 'trigger', key = TRIGGER })
+    end
+end
+
+input.registerTriggerHandler(TRIGGER, async:callback(function()
+    if screen:isOpen() then
+        I.UI.removeMode('Interface')
+        return
+    end
+    -- only from the game itself or the inventory/stats menu, never from dialogue, barter...
+    local mode = I.UI.getMode()
+    if mode == nil or mode == 'Interface' then
+        openScreen()
+    end
+end))
 
 -- ---------------------------------------------------------------- stats window line
 
@@ -189,6 +255,7 @@ local function onFrame()
         if not registerStatsWindowLine() then
             registerInventoryButton()
         end
+        seedDefaultBinding()
         applyEffects()
         lastLevel = State.level()
     end

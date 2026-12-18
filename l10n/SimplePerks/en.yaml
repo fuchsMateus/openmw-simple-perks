@@ -1,0 +1,5 @@
+PageName: "Simple Perks"
+PageDescription: "36 perks in 4 trees. One screen, native effects, no framework."
+ControlsGroup: "Controls"
+OpenPerks: "Open perks"
+OpenPerksDescription: "Opens the perk screen. Press it again to go back to the game."

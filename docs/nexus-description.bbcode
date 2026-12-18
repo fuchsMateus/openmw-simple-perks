@@ -5,7 +5,7 @@ A small, self-contained perk system for [url=https://openmw.org]OpenMW[/url]. Yo
 [size=5][b]Features[/b][/size]
 
 [list]
-[*][b]One screen, all four trees.[/b] Hover a perk to see what it does, what it needs and what it unlocks.
+[*][b]One screen, all four trees,[/b] a key press away. Hover a perk to see what it does, what it needs and what it unlocks.
 [*][b]One point per level.[/b] A level 10 character has 9 points. Ranks are skill-gated, so you can't take a perk before you're ready for it.
 [*][b]Requirements use base skills.[/b] Fortify spells, potions and items do not count, so you can't buy a perk with a drink.
 [*][b]Pick, then confirm.[/b] Left click adds a rank, right click removes a pending one. Nothing is final until you press [b]Confirm[/b].
@@ -78,12 +78,11 @@ Each tree has 16 ranks. Every tree opens out from its first perk: a perk unlocks
 [list]
 [*][b]OpenMW 0.52[/b] or newer.
 [*][b][url=https://www.nexusmods.com/morrowind/mods/60303]UI Toolkit[/url][/b] (required): buttons and tooltips.
-[*][b]One of these two[/b] (required, to open the perk screen):
-[list]
-[*][b][url=https://www.nexusmods.com/morrowind/mods/57727]Stats Window Extender[/url][/b] (recommended): adds the [b]Perks[/b] button to the character window.
-[*][b][url=https://www.nexusmods.com/morrowind/mods/60835]Inventory Extender Redone[/url][/b]: without Stats Window Extender, the Perks button goes to the bottom bar of the inventory instead.
+[*][b][url=https://www.nexusmods.com/morrowind/mods/57727]Stats Window Extender[/url][/b] (optional, recommended): adds a [b]Perks[/b] button to the character window.
+[*][b][url=https://www.nexusmods.com/morrowind/mods/60835]Inventory Extender Redone[/url][/b] (optional): without Stats Window Extender, the Perks button goes to the bottom bar of the inventory instead.
 [/list]
-[/list]
+
+Without either, the perk screen still opens with its hotkey.
 
 [size=5][b]Installation[/b][/size]
 
@@ -101,9 +100,10 @@ content=SimplePerks.omwscripts
 [size=5][b]How to use[/b][/size]
 
 [list=1]
-[*]Open the character window and click [b]Perks[/b]. The button also shows how many points you have free.
+[*]Press [b]P[/b], or click [b]Perks[/b] in the character window (which also shows your free points). The game pauses while the screen is open. The key can be changed in [b]Options > Scripts > Simple Perks[/b].
 [*]Hover a perk to read it. Left click adds a rank, right click removes a pending one.
 [*]Press [b]Confirm[/b] (or Enter) to keep your choices, or [b]Undo[/b] (or Backspace) to drop the pending ones.
+[*][b]Close[/b] goes back to the inventory; [b]P[/b] or the right mouse button goes back to the game.
 [/list]
 
 Fixed bonuses, such as Fatigue, Magicka and skill points, show up in the stats window as soon as the game is unpaused.
@@ -125,6 +125,7 @@ Fixed bonuses, such as Fatigue, Magicka and skill points, show up in the stats w
 [*]Other mods that add to the character window (through Stats Window Extender) are fine: each one gets its own box.
 [*]Other mods that change combat or spells through OpenMW's Lua handlers stack with this one instead of overwriting it.
 [*][b]Other perk systems[/b] (such as the Perks Framework and the mods built on it) run alongside it, but their bonuses add up with these, so the balance is no longer what either was designed for. Using one perk system is recommended.
+[*]If another mod also uses [b]P[/b], change the key in [b]Options > Scripts > Simple Perks[/b].
 [*]Perks can't be chosen in werewolf form.
 [/list]
 
